@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Vibrant Light Blue & Emerald Green Palette */
+  --primary-color: #0ea5e9;      /* Sky Blue */
+  --primary-glow: rgba(14, 165, 233, 0.2);
+  --accent-color: #10b981;       /* Emerald Green */
+  --secondary-color: #f43f5e;    /* Keep Rose for SOS/Emergency */
+  --bg-color: #f0f9ff;           /* Very Light Sky Blue */
+  --text-primary: #0c4a6e;       /* Deep Sky Blue */
+  --text-secondary: #0ea5e9;     /* Sky Blue Muted */
+  --glass-bg: rgba(255, 255, 255, 0.82); /* Crisp Light Glass */
+  --glass-border: rgba(14, 165, 233, 0.15);
+
+  /* Shadow & Blur */
+  --shadow-premium: 0 20px 50px rgba(14, 165, 233, 0.12);
+  --shadow-glow: 0 0 20px var(--primary-glow);
+  --glass-blur: blur(25px);
+
+  /* Radii */
+  --radius-xl: 1.5rem;
+  --transition-premium: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a;           /* Deep Navy */
+  --text-primary: #f8fafc;       /* Off-white */
+  --text-secondary: #94a3b8;     /* Slate */
+  --glass-bg: rgba(15, 23, 42, 0.85); /* Deep Dark Glass */
+  --glass-border: rgba(14, 165, 233, 0.2);
+  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(14, 165, 233, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  transition: var(--transition-theme);
+  /* Prevent body scroll to keep panels floating */
+}
+
+/* Stunning Animated Mesh Background (Light) */
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg-color);
+  overflow: hidden;
+  transition: var(--transition-theme);
+}
+
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 140%;
+  height: 140%;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+  animation: mesh-float 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] .app-container::before {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.2) 0%, transparent 50%);
+}
+
+@keyframes mesh-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-5%, -5%) scale(1.1);
+  }
+}
+
+/* Premium Card Overrides */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-premium);
+  transition: all var(--transition-premium), var(--transition-theme);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Global Responsive Base */
+@media screen and (max-width: 768px) {
+  :root {
+    --radius-xl: 1.25rem;
+  }
+
+  body {
+    overflow: auto;
+    /* Allow scroll on mobile if needed */
+  }
+
+  .app-container::before {
+    width: 200%;
+    height: 200%;
+    left: -50%;
+    top: -50%;
+  }
+}
